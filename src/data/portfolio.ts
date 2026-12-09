@@ -139,6 +139,10 @@ export const projetosComImagens: ProjetoImagem[] = [
 ];
 
 export const projetosComVideos: ProjetoVideo[] = [
+{
+    title: "Campeonato Baiano de Jetski 2025 - Captação com FX30 para a Wooow Productions",
+    youtubeId: "wYsAmETZEZ4",
+  },
   {
     title: "Pivete do Trap (Clipe Oficial)",
     youtubeId: "G4NT8T_BJbs",
@@ -155,9 +159,14 @@ export const projetosComVideos: ProjetoVideo[] = [
 
 export const videosVerticais: ProjetoVideo[] = [
   {
-    title: "GWM Ora 5 - Iluminação e Suporte Técnico",
+    title: "GWM Ora 5 - Iluminação e Suporte Técnico para a Wooow Productions",
     youtubeId: "CSuxlv0J4WE",
   },
+  {
+    title: "Aftermovie DJ Biarritz - ACE Open 2026",
+    youtubeId: "UtW3bUXQDgk",
+  },
+  
   {
     title: "Transtornos Alimentares - Agonorexia",
     youtubeId: "NIhBDN7HtbQ",
