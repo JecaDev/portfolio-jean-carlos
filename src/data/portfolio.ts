@@ -151,16 +151,24 @@ export const projetosComVideos: ProjetoVideo[] = [
     youtubeId: "wYsAmETZEZ4",
   },
   {
-    title: "Pivete do Trap (Clipe Oficial)",
-    youtubeId: "G4NT8T_BJbs",
+    title: "Cria de Salcity (Clipe Oficial)",
+    youtubeId: "6D7sID-bYXc",
   },
   {
     title: "Making Of - Flashback (Clipe Oficial)",
     youtubeId: "d1MHpjXBafc",
   },
   {
+    title: "Divas (Clipe Oficial)",
+    youtubeId: "6yTcwRyY3lg",
+  },
+  {
     title: "Color Grading Profissional (Antes/Depois)",
     youtubeId: "mgYjOblMF6I",
+  },
+  {
+    title: "Pivete do Trap (Clipe Oficial)",
+    youtubeId: "G4NT8T_BJbs",
   },
 ];
 
@@ -170,13 +178,20 @@ export const videosVerticais: ProjetoVideo[] = [
     youtubeId: "CSuxlv0J4WE",
   },
   {
-    title: "Aftermovie DJ Biarritz - ACE Open 2026",
-    youtubeId: "UtW3bUXQDgk",
+    title: "Vídeo Bonito que não dá resultado - Dicas de Filmagem",
+    youtubeId: "51UKfREHngc",
   },
-  
   {
     title: "Transtornos Alimentares - Agonorexia",
     youtubeId: "NIhBDN7HtbQ",
+  },
+  {
+    title: "Aftermovie DJ Biarritz - ACE Open 2026",
+    youtubeId: "UtW3bUXQDgk",
+  },
+  {
+    title: "Apresentação - Telemedicina da Bahia",
+    youtubeId: "wHHyIk5m1Ao",
   },
   {
     title: 'Campanha \"O Peso da Virilidade Vídeo 1\"',
