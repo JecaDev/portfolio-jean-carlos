@@ -66,18 +66,11 @@ export const projetosComImagens: ProjetoImagem[] = [
     sequences: [{ start: 2, end: 13 }],
   }),
   createImageProject({
-    title: "Ensaio de Perfil - Yuri Rafael",
-    folder: "/projetos/Ensaio-Yuri/",
+    title: "Cobertura de Evento - 80 Anos do SESC",
+    folder: "/projetos/sesc-alagoinhas/",
+    coverTitle: "Cobertura de Evento - 80 Anos do SESC",
     coverFile: "Capa.jpg",
-    coverTitle: "Ensaio de Perfil - Yuri Rafael",
-    sequences: [{ start: 2, end: 20 }],
-  }),
-  createImageProject({
-    title: 'Ensaio de Moda "Icons" - Acessórios Ninfa',
-    folder: "/projetos/Icons-Ninfa/",
-    coverFile: "Capa.jpg",
-    coverTitle: "Fotografia de Produto - Icons",
-    sequences: [{ start: 1, end: 19 }],
+    sequences: [{ start: 1, end: 25 }],
   }),
   createImageProject({
     title: "Barber Branding - Mr. Barber",
@@ -85,6 +78,13 @@ export const projetosComImagens: ProjetoImagem[] = [
     coverFile: "Capa.jpg",
     coverTitle: "Barber Branding - Mr. Barber Cabula",
     sequences: [{ start: 2, end: 12 }],
+  }),
+  createImageProject({
+    title: 'Ensaio de Moda "Icons" - Acessórios Ninfa',
+    folder: "/projetos/Icons-Ninfa/",
+    coverFile: "Capa.jpg",
+    coverTitle: "Fotografia de Produto - Icons",
+    sequences: [{ start: 1, end: 19 }],
   }),
   createImageProject({
     title: "Pré Wedding - Ítalo e Lícia",
@@ -111,6 +111,13 @@ export const projetosComImagens: ProjetoImagem[] = [
     folder: "/projetos/design&dende/",
     coverTitle: "Design & Dendê 2025",
     sequences: [{ start: 2, end: 32, prefix: "foto" }],
+  }),
+  createImageProject({
+    title: "Ensaio de Perfil - Yuri Rafael",
+    folder: "/projetos/Ensaio-Yuri/",
+    coverFile: "Capa.jpg",
+    coverTitle: "Ensaio de Perfil - Yuri Rafael",
+    sequences: [{ start: 2, end: 20 }],
   }),
   createImageProject({
     title: "Aniversário de 15 Anos - Núbia",
