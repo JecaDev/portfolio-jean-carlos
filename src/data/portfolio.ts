@@ -155,8 +155,12 @@ export const projetosComVideos: ProjetoVideo[] = [
 
 export const videosVerticais: ProjetoVideo[] = [
   {
-    title: "Vídeo Depoimento Sobre Emagrecimento",
-    youtubeId: "g_lILSizZrc",
+    title: "GWM Ora 5 - Iluminação e Suporte Técnico",
+    youtubeId: "CSuxlv0J4WE",
+  },
+  {
+    title: "Transtornos Alimentares - Agonorexia",
+    youtubeId: "NIhBDN7HtbQ",
   },
   {
     title: 'Campanha \"O Peso da Virilidade Vídeo 1\"',
