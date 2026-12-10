@@ -1,9 +1,8 @@
 'use client'
 
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
 import { useState } from 'react'
-import Lightbox from 'yet-another-react-lightbox'
-import 'yet-another-react-lightbox/styles.css'
 import PageHeader from '../../components/ui/PageHeader'
 import PageShell from '../../components/ui/PageShell'
 import {
@@ -11,6 +10,11 @@ import {
   projetosComVideos,
   videosVerticais,
 } from '../../data/portfolio'
+
+const PortfolioLightbox = dynamic(
+  () => import('../../components/portfolio/PortfolioLightbox'),
+  { ssr: false },
+)
 
 function VideoCarousel({ videos, itemsPerPage }: {
   videos: { title: string; youtubeId: string }[]
@@ -144,7 +148,7 @@ export default function Portfolio() {
         <VideoCarousel videos={videosVerticais} itemsPerPage={3} />
       </section>
 
-      <section className="space-y-8">
+      <section className="mt-16 space-y-8">
         <div className="flex flex-col items-center gap-1 text-center sm:flex-row sm:justify-between sm:text-left">
           <h2 className="text-xl font-semibold text-yellow-200 sm:text-2xl">Portfólio Fotográfico</h2>
           <span className="text-xs text-white/60 sm:text-sm">
@@ -156,10 +160,6 @@ export default function Portfolio() {
           {projetosComImagens.map((project, index) => {
             const coverImage = project.images[0]?.filename ?? 'foto1.jpg'
             const capa = `${project.folder}${coverImage}`
-            const lightboxSlides = project.images.map((img) => ({
-              src: `${project.folder}${img.filename}`,
-              title: img.title,
-            }))
 
             return (
               <div
@@ -184,10 +184,13 @@ export default function Portfolio() {
                 <p className="mt-2 text-sm text-white/60">{project.images.length} fotos neste projeto</p>
 
                 {openIndex === index && (
-                  <Lightbox
+                  <PortfolioLightbox
                     open={true}
                     close={() => setOpenIndex(null)}
-                    slides={lightboxSlides}
+                    slides={project.images.map((img) => ({
+                      src: `${project.folder}${img.filename}`,
+                      title: img.title,
+                    }))}
                   />
                 )}
               </div>
