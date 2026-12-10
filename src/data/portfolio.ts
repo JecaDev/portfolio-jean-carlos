@@ -147,8 +147,8 @@ export const projetosComImagens: ProjetoImagem[] = [
 
 export const projetosComVideos: ProjetoVideo[] = [
 {
-    title: "Campeonato Baiano de Jetski 2025 - Captação com FX30 para a Wooow Productions",
-    youtubeId: "wYsAmETZEZ4",
+    title: "Captação com FX30 pela Wooow Productions - Campeonato Baiano de Jet Ski 2026",
+    youtubeId: "vyXRFZtgBn0",
   },
   {
     title: "Cria de Salcity (Clipe Oficial)",
