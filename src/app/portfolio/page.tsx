@@ -16,9 +16,10 @@ const PortfolioLightbox = dynamic(
   { ssr: false },
 )
 
-function VideoCarousel({ videos, itemsPerPage }: {
+function VideoCarousel({ videos, itemsPerPage, className = '' }: {
   videos: { title: string; youtubeId: string }[]
   itemsPerPage: number
+  className?: string
 }) {
   const [page, setPage] = useState(0)
   const totalPages = Math.ceil(videos.length / itemsPerPage)
@@ -30,31 +31,33 @@ function VideoCarousel({ videos, itemsPerPage }: {
 
   const aspectClass = itemsPerPage === 1 ? 'aspect-video' : 'aspect-[9/16]'
 
-  // Cada “página” ocupa 80% da viewport para deixar 10% de cada lado com os itens adjacentes visíveis
-  const pageWidthPercent = 80
-  const slidingWidth = totalPages * pageWidthPercent
+  const slidingWidth = totalPages * 100
 
   return (
-    <div className="relative flex items-center gap-3 md:gap-4">
-      {/* Botão anterior */}
-      <div className="flex shrink-0 items-center">
-        {hasPrev && (
-          <button
-            onClick={goPrev}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/90 transition hover:bg-white/20 hover:text-white md:h-12 md:w-12"
-            aria-label="Vídeo anterior"
-          >
-            <svg className="h-5 w-5 md:h-6 md:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-        )}
-      </div>
+    <div
+      className={`relative flex min-w-0 ${
+        itemsPerPage === 1 ? 'items-center gap-1 sm:gap-4' : 'flex-col gap-3'
+      } ${className}`}
+    >
+      {itemsPerPage === 1 && (
+        <div className="flex w-8 shrink-0 items-center justify-center sm:w-12">
+          {hasPrev && (
+            <button
+              onClick={goPrev}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/90 transition hover:bg-white/20 hover:text-white sm:h-12 sm:w-12"
+              aria-label="Vídeo anterior"
+            >
+              <svg className="h-5 w-5 md:h-6 md:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+          )}
+        </div>
+      )}
 
-      {/* Área do carrossel: mostra ~80% da página atual e um pouco das adjacentes */}
-      <div className="min-w-0 flex-1 overflow-hidden">
+      <div className={itemsPerPage === 1 ? 'min-w-0 flex-1 overflow-hidden' : 'min-w-0 w-full overflow-hidden'}>
         <div
-          className="flex transition-transform duration-300 ease-out"
+          className="flex items-start transition-transform duration-300 ease-out"
           style={{
             width: `${slidingWidth}%`,
             transform: `translateX(-${(page * 100) / totalPages}%)`,
@@ -68,12 +71,8 @@ function VideoCarousel({ videos, itemsPerPage }: {
             return (
               <div
                 key={pageIndex}
-                className={`flex shrink-0 gap-6 pr-6 md:pr-8 ${
-                  itemsPerPage === 3
-                    ? pageVideos.length >= 3
-                      ? 'justify-center'
-                      : 'justify-start'
-                    : ''
+                className={`flex shrink-0 items-start gap-3 pr-3 sm:gap-6 sm:pr-6 ${
+                  itemsPerPage > 1 ? 'justify-center' : ''
                 }`}
                 style={{
                   width: `${100 / totalPages}%`,
@@ -84,8 +83,12 @@ function VideoCarousel({ videos, itemsPerPage }: {
                 {pageVideos.map((video) => (
                   <div
                     key={video.youtubeId}
-                    className={`flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-lg shadow-black/30 ${
-                      itemsPerPage === 3 ? 'min-w-0 max-w-[260px] flex-1 basis-0' : 'min-w-0 flex-1'
+                    className={`flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-lg shadow-black/30 sm:rounded-3xl ${
+                      itemsPerPage === 1
+                        ? 'flex-1'
+                        : pageVideos.length === 1
+                          ? 'max-w-[220px] flex-none basis-[calc((100%-0.75rem)/2)] sm:basis-[calc((100%-1.5rem)/2)]'
+                          : 'max-w-[220px] flex-1'
                     }`}
                   >
                     <div className={`w-full shrink-0 ${aspectClass}`}>
@@ -103,7 +106,7 @@ function VideoCarousel({ videos, itemsPerPage }: {
                         itemsPerPage === 1 ? 'min-h-[4.5rem] py-4' : 'h-14 py-3'
                       }`}
                     >
-                      <h3 className="line-clamp-2 w-full text-left text-base font-semibold leading-snug text-white">
+                      <h3 className="line-clamp-2 w-full text-left text-sm font-semibold leading-snug text-white sm:text-base">
                         {video.title}
                       </h3>
                     </div>
@@ -115,26 +118,53 @@ function VideoCarousel({ videos, itemsPerPage }: {
         </div>
       </div>
 
-      {/* Botão próximo */}
-      <div className="flex shrink-0 items-center">
-        {hasNext && (
-          <button
-            onClick={goNext}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/90 transition hover:bg-white/20 hover:text-white md:h-12 md:w-12"
-            aria-label="Próximo vídeo"
-          >
-            <svg className="h-5 w-5 md:h-6 md:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-        )}
-      </div>
+      {itemsPerPage === 1 ? (
+        <div className="flex w-8 shrink-0 items-center justify-center sm:w-12">
+          {hasNext && (
+            <button
+              onClick={goNext}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/90 transition hover:bg-white/20 hover:text-white sm:h-12 sm:w-12"
+              aria-label="Próximo vídeo"
+            >
+              <svg className="h-5 w-5 md:h-6 md:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="flex items-center justify-center gap-3">
+          {hasPrev && (
+            <button
+              onClick={goPrev}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/90 transition hover:bg-white/20 hover:text-white sm:h-12 sm:w-12"
+              aria-label="Vídeo anterior"
+            >
+              <svg className="h-5 w-5 md:h-6 md:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+          )}
+          {hasNext && (
+            <button
+              onClick={goNext}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/90 transition hover:bg-white/20 hover:text-white sm:h-12 sm:w-12"
+              aria-label="Próximo vídeo"
+            >
+              <svg className="h-5 w-5 md:h-6 md:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          )}
+        </div>
+      )}
     </div>
   )
 }
 
 export default function Portfolio() {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const [visibleProjectCount, setVisibleProjectCount] = useState(4)
 
   return (
     <PageShell>
@@ -143,12 +173,16 @@ export default function Portfolio() {
         title="Portfólio Fotográfico & Audiovisual"
         description="Uma seleção de coberturas fotográficas, projetos editoriais e produções em vídeo que mostram minha visão criativa."
       />
-      <section className="mt-16 space-y-6">
+      <section className="mt-12 space-y-6 sm:mt-16">
         <h2 className="text-xl font-semibold text-yellow-200 sm:text-2xl">Vídeos Verticais</h2>
-        <VideoCarousel videos={videosVerticais} itemsPerPage={3} />
+        <VideoCarousel
+          videos={videosVerticais}
+          itemsPerPage={2}
+          className="-mx-4 w-[calc(100%+2rem)] sm:mx-0 sm:w-full"
+        />
       </section>
 
-      <section className="mt-16 space-y-8">
+      <section className="mt-12 space-y-8 sm:mt-16">
         <div className="flex flex-col items-center gap-1 text-center sm:flex-row sm:justify-between sm:text-left">
           <h2 className="text-xl font-semibold text-yellow-200 sm:text-2xl">Portfólio Fotográfico</h2>
           <span className="text-xs text-white/60 sm:text-sm">
@@ -156,23 +190,24 @@ export default function Portfolio() {
           </span>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {projetosComImagens.map((project, index) => {
+        <div className="relative">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+            {projetosComImagens.slice(0, visibleProjectCount).map((project, index) => {
             const coverImage = project.images[0]?.filename ?? 'foto1.jpg'
             const capa = `${project.folder}${coverImage}`
 
             return (
               <div
                 key={index}
-                className="group cursor-pointer rounded-3xl border border-white/10 bg-white/5 p-5 shadow-lg shadow-black/30 transition hover:-translate-y-1 hover:border-white/20"
+                className="group cursor-pointer rounded-2xl border border-white/10 bg-white/5 p-3 shadow-lg shadow-black/30 transition hover:-translate-y-1 hover:border-white/20 sm:rounded-3xl sm:p-5"
                 onClick={() => setOpenIndex(index)}
               >
-                <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10">
+                <div className="relative mb-3 aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/10 sm:mb-5 sm:rounded-2xl">
                   <Image
                     src={capa}
                     alt={`Capa do projeto ${project.title}`}
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 50vw, 33vw"
                     quality={80}
                     loading="lazy"
                     placeholder="blur"
@@ -180,8 +215,8 @@ export default function Portfolio() {
                     className="object-cover object-[center_40%] transition duration-500 group-hover:scale-105"
                   />
                 </div>
-                <h3 className="text-lg font-semibold text-white">{project.title}</h3>
-                <p className="mt-2 text-sm text-white/60">{project.images.length} fotos neste projeto</p>
+                <h3 className="text-sm font-semibold text-white sm:text-lg">{project.title}</h3>
+                <p className="mt-1 text-xs text-white/60 sm:mt-2 sm:text-sm">{project.images.length} fotos neste projeto</p>
 
                 {openIndex === index && (
                   <PortfolioLightbox
@@ -195,11 +230,30 @@ export default function Portfolio() {
                 )}
               </div>
             )
-          })}
+            })}
+          </div>
+          {visibleProjectCount < projetosComImagens.length && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent" />
+          )}
         </div>
+        {visibleProjectCount < projetosComImagens.length && (
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={() =>
+                setVisibleProjectCount((count) =>
+                  Math.min(count + 2, projetosComImagens.length),
+                )
+              }
+              className="rounded-full border border-yellow-300/40 bg-yellow-300/10 px-6 py-3 text-sm font-semibold text-yellow-200 transition hover:bg-yellow-300/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300"
+            >
+              Ver mais
+            </button>
+          </div>
+        )}
       </section>
 
-      <section className="mt-16 space-y-6">
+      <section className="mt-12 space-y-6 sm:mt-16">
         <h2 className="text-xl font-semibold text-yellow-200 sm:text-2xl">Portfólio em Vídeo</h2>
         <VideoCarousel videos={projetosComVideos} itemsPerPage={1} />
       </section>
