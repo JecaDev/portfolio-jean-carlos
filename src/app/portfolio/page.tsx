@@ -139,6 +139,10 @@ export default function Portfolio() {
         title="Portfólio Fotográfico & Audiovisual"
         description="Uma seleção de coberturas fotográficas, projetos editoriais e produções em vídeo que mostram minha visão criativa."
       />
+      <section className="mt-16 space-y-6">
+        <h2 className="text-xl font-semibold text-yellow-200 sm:text-2xl">Vídeos Verticais</h2>
+        <VideoCarousel videos={videosVerticais} itemsPerPage={3} />
+      </section>
 
       <section className="space-y-8">
         <div className="flex flex-col items-center gap-1 text-center sm:flex-row sm:justify-between sm:text-left">
@@ -147,6 +151,7 @@ export default function Portfolio() {
             {projetosComImagens.length} projetos disponíveis
           </span>
         </div>
+
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projetosComImagens.map((project, index) => {
             const coverImage = project.images[0]?.filename ?? 'foto1.jpg'
@@ -196,10 +201,6 @@ export default function Portfolio() {
         <VideoCarousel videos={projetosComVideos} itemsPerPage={1} />
       </section>
 
-      <section className="mt-16 space-y-6">
-        <h2 className="text-xl font-semibold text-yellow-200 sm:text-2xl">Vídeos Verticais</h2>
-        <VideoCarousel videos={videosVerticais} itemsPerPage={3} />
-      </section>
     </PageShell>
   )
 }
