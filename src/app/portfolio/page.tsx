@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import PageHeader from '../../components/ui/PageHeader'
 import PageShell from '../../components/ui/PageShell'
 import {
@@ -32,6 +32,10 @@ function VideoCarousel({ videos, itemsPerPage, className = '' }: {
   const aspectClass = itemsPerPage === 1 ? 'aspect-video' : 'aspect-[9/16]'
 
   const slidingWidth = totalPages * 100
+
+  useEffect(() => {
+    setPage(0)
+  }, [itemsPerPage])
 
   return (
     <div
@@ -164,7 +168,18 @@ function VideoCarousel({ videos, itemsPerPage, className = '' }: {
 
 export default function Portfolio() {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
-  const [visibleProjectCount, setVisibleProjectCount] = useState(4)
+  const [shortsPerPage, setShortsPerPage] = useState(2)
+  const [visibleProjectCount, setVisibleProjectCount] = useState(6)
+
+  useEffect(() => {
+    const orientation = window.matchMedia('(orientation: landscape)')
+    const updateShortsPerPage = () => setShortsPerPage(orientation.matches ? 4 : 2)
+
+    updateShortsPerPage()
+    orientation.addEventListener('change', updateShortsPerPage)
+
+    return () => orientation.removeEventListener('change', updateShortsPerPage)
+  }, [])
 
   return (
     <PageShell>
@@ -177,7 +192,7 @@ export default function Portfolio() {
         <h2 className="text-xl font-semibold text-yellow-200 sm:text-2xl">Vídeos Verticais</h2>
         <VideoCarousel
           videos={videosVerticais}
-          itemsPerPage={2}
+          itemsPerPage={shortsPerPage}
           className="-mx-4 w-[calc(100%+2rem)] sm:mx-0 sm:w-full"
         />
       </section>

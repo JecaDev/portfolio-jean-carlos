@@ -146,9 +146,17 @@ export const projetosComImagens: ProjetoImagem[] = [
 ];
 
 export const projetosComVideos: ProjetoVideo[] = [
-{
+  {
+    title: "Aftermovie - ADV Grow",
+    youtubeId: "9T5Dlj97jrM",
+  },
+  {
     title: "Captação com FX30 pela Wooow Productions - Campeonato Baiano de Jet Ski 2026",
     youtubeId: "vyXRFZtgBn0",
+  },
+  {
+    title: "Aniversário de 15 Anos de Alice - Aftermovie",
+    youtubeId: "HqO2fl3C4j4",
   },
   {
     title: "Cria de Salcity (Clipe Oficial)",
