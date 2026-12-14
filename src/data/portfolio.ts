@@ -148,7 +148,7 @@ export const projetosComImagens: ProjetoImagem[] = [
 export const projetosComVideos: ProjetoVideo[] = [
   {
     title: "Aftermovie - ADV Grow",
-    youtubeId: "9T5Dlj97jrM",
+    youtubeId: "fKns_XFVVtE",
   },
   {
     title: "Captação com FX30 pela Wooow Productions - Campeonato Baiano de Jet Ski 2026",
