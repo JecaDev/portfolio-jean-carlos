@@ -231,6 +231,11 @@ export default function Portfolio() {
                   />
                 </div>
                 <h3 className="text-sm font-semibold text-white sm:text-lg">{project.title}</h3>
+                {project.credit && (
+                  <span className="mt-2 w-fit rounded-full border border-yellow-300/30 bg-yellow-300/10 px-3 py-1 text-xs font-medium text-yellow-300">
+                    {project.credit}
+                  </span>
+                )}
                 <p className="mt-1 text-xs text-white/60 sm:mt-2 sm:text-sm">{project.images.length} fotos neste projeto</p>
 
                 {openIndex === index && (

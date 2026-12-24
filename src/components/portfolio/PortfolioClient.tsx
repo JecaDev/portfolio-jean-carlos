@@ -7,6 +7,7 @@ import 'yet-another-react-lightbox/styles.css'
 
 type ProjetoImagem = {
   title: string
+  credit?: string
   folder: string
   images: { filename: string; title?: string }[]
 }
@@ -91,6 +92,11 @@ export default function PortfolioClient({
                   </div>
                   <div className="flex flex-1 flex-col gap-3 p-5">
                     <h2 className="text-lg font-semibold text-white">{project.title}</h2>
+                    {project.credit && (
+                      <span className="w-fit rounded-full border border-yellow-300/30 bg-yellow-300/10 px-3 py-1 text-xs font-medium text-yellow-300">
+                        {project.credit}
+                      </span>
+                    )}
                     <p className="text-sm text-white/60">
                       {project.images.length} fotos neste projeto
                     </p>

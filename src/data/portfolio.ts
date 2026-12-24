@@ -1,5 +1,6 @@
 export type ProjetoImagem = {
   title: string;
+  credit?: string;
   folder: string;
   images: { filename: string; title?: string }[];
 };
@@ -39,6 +40,7 @@ const buildImageList = ({
 
 const createImageProject = ({
   title,
+  credit,
   folder,
   coverTitle,
   coverFile = "foto1.jpg",
@@ -46,6 +48,7 @@ const createImageProject = ({
   extraFiles = [],
 }: {
   title: string;
+  credit?: string;
   folder: string;
   coverTitle?: string;
   coverFile?: string;
@@ -53,6 +56,7 @@ const createImageProject = ({
   extraFiles?: string[];
 }): ProjetoImagem => ({
   title,
+  credit,
   folder,
   images: buildImageList({ coverFile, coverTitle, sequences, extraFiles }),
 });
@@ -78,6 +82,21 @@ export const projetosComImagens: ProjetoImagem[] = [
     coverFile: "Capa.jpg",
     coverTitle: "Barber Branding - Mr. Barber Cabula",
     sequences: [{ start: 2, end: 12 }],
+  }),
+  createImageProject({
+    title: 'Cobertura de Evento - 40 Anos Varejão Autopeças',
+    folder: "/projetos/40AnosVarejao/",
+    coverFile: "Capa.jpg",
+    coverTitle: "Cobertura de Evento - 40 Anos Varejão Autopeças",
+    sequences: [{ start: 1, end: 31 }],
+  }),
+  createImageProject({
+    title: "Ensaio de Posicionamento - Dra. Ilser Martinez",
+    credit: "Feito para a Wooow Productions",
+    folder: "/projetos/ensaioDraIlser/",
+    coverFile: "Capa.jpg",
+    coverTitle: "Ensaio de Posicionamento - Dra. Ilser Martinez",
+    sequences: [{ start: 1, end: 12 }],
   }),
   createImageProject({
     title: 'Ensaio de Moda "Icons" - Acessórios Ninfa',
