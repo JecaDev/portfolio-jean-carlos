@@ -96,7 +96,7 @@ export const projetosComImagens: ProjetoImagem[] = [
     folder: "/projetos/ensaioDraIlser/",
     coverFile: "Capa.jpg",
     coverTitle: "Ensaio de Posicionamento - Dra. Ilser Martinez",
-    sequences: [{ start: 1, end: 12 }],
+    sequences: [{ start: 1, end: 15 }],
   }),
   createImageProject({
     title: 'Ensaio de Moda "Icons" - Acessórios Ninfa',
