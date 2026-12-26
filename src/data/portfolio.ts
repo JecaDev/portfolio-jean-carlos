@@ -212,7 +212,7 @@ export const projetosComVideos: ProjetoVideo[] = [
 
 export const videosVerticais: ProjetoVideo[] = [
   {
-    title: "Suporte Técnico para a Wooow Productions",
+    title: "GWM Ora 5 - Suporte Técnico",
     youtubeId: "CSuxlv0J4WE",
     credit: "Feito para a Wooow Productions",
   },
