@@ -15,6 +15,7 @@ type ProjetoImagem = {
 type ProjetoVideo = {
   title: string
   youtubeId: string
+  credit?: string
 }
 
 type PortfolioClientProps = {
@@ -93,7 +94,7 @@ export default function PortfolioClient({
                   <div className="flex flex-1 flex-col gap-3 p-5">
                     <h2 className="text-lg font-semibold text-white">{project.title}</h2>
                     {project.credit && (
-                      <span className="w-fit rounded-full border border-yellow-300/30 bg-yellow-300/10 px-3 py-1 text-xs font-medium text-yellow-300">
+                      <span className="w-fit max-w-full whitespace-nowrap rounded-full border border-yellow-300/30 bg-yellow-300/10 px-2.5 py-1 text-[0.65rem] font-medium leading-snug text-yellow-300 sm:px-3 sm:text-xs">
                         {project.credit}
                       </span>
                     )}
@@ -148,7 +149,14 @@ export default function PortfolioClient({
                     loading="lazy"
                   />
                 </div>
-                <div className="p-4 text-sm font-semibold text-white">{video.title}</div>
+                <div className="flex min-w-0 flex-col gap-2 p-4">
+                  <div className="text-sm font-semibold text-white">{video.title}</div>
+                  {video.credit && (
+                    <span className="w-fit max-w-full whitespace-nowrap rounded-full border border-yellow-300/30 bg-yellow-300/10 px-1.5 py-0.5 text-[9px] font-medium leading-snug text-yellow-300 sm:px-2 sm:text-[10px]">
+                      {video.credit}
+                    </span>
+                  )}
+                </div>
               </div>
             ))}
           </div>
@@ -183,7 +191,14 @@ export default function PortfolioClient({
                     className="h-full w-full"
                   />
                 </div>
-                <div className="p-4 text-sm font-semibold text-white">{video.title}</div>
+                <div className="flex min-w-0 flex-col gap-2 p-4">
+                  <div className="text-sm font-semibold text-white">{video.title}</div>
+                  {video.credit && (
+                    <span className="w-fit max-w-full whitespace-nowrap rounded-full border border-yellow-300/30 bg-yellow-300/10 px-2.5 py-1 text-[0.65rem] font-medium leading-snug text-yellow-300 sm:px-3 sm:text-xs">
+                      {video.credit}
+                    </span>
+                  )}
+                </div>
               </div>
             ))}
           </div>

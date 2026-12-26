@@ -8,6 +8,7 @@ export type ProjetoImagem = {
 export type ProjetoVideo = {
   title: string;
   youtubeId: string;
+  credit?: string;
 };
 
 type SequenceConfig = {
@@ -72,6 +73,7 @@ export const projetosComImagens: ProjetoImagem[] = [
   createImageProject({
     title: "Cobertura de Evento - 80 Anos do SESC",
     folder: "/projetos/sesc-alagoinhas/",
+    credit: "Feito para a Wooow Productions",
     coverTitle: "Cobertura de Evento - 80 Anos do SESC",
     coverFile: "Capa.jpg",
     sequences: [{ start: 1, end: 25 }],
@@ -104,6 +106,14 @@ export const projetosComImagens: ProjetoImagem[] = [
     coverFile: "Capa.jpg",
     coverTitle: "Fotografia de Produto - Icons",
     sequences: [{ start: 1, end: 19 }],
+  }),
+  createImageProject({
+    title: "Ensaio em Estúdio - Natalia Loula",
+    credit: "Feito para a Wooow Productions",
+    folder: "/projetos/Ensaio-Natalia-Loula/",
+    coverFile: "Capa.jpg",
+    coverTitle: "Ensaio em Estúdio - Natalia Loula",
+    sequences: [{ start: 1, end: 13 }],
   }),
   createImageProject({
     title: "Pré Wedding - Ítalo e Lícia",
@@ -172,6 +182,7 @@ export const projetosComVideos: ProjetoVideo[] = [
   {
     title: "Captação com FX30 pela Wooow Productions - Campeonato Baiano de Jet Ski 2026",
     youtubeId: "vyXRFZtgBn0",
+    credit: "Feito para a Wooow Productions",
   },
   {
     title: "Aniversário de 15 Anos de Alice - Aftermovie",
@@ -203,6 +214,7 @@ export const videosVerticais: ProjetoVideo[] = [
   {
     title: "Suporte Técnico para a Wooow Productions",
     youtubeId: "CSuxlv0J4WE",
+    credit: "Feito para a Wooow Productions",
   },
   {
     title: "Dicas de Produção de Vídeo para vendas",

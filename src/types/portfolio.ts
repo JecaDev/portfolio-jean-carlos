@@ -8,6 +8,7 @@ export type ProjetoImagem = {
 export type ProjetoVideo = {
   title: string
   youtubeId: string
+  credit?: string
 }
 
 export type PortfolioPayload = {

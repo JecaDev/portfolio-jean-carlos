@@ -17,7 +17,7 @@ const PortfolioLightbox = dynamic(
 )
 
 function VideoCarousel({ videos, itemsPerPage, className = '' }: {
-  videos: { title: string; youtubeId: string }[]
+  videos: { title: string; youtubeId: string; credit?: string }[]
   itemsPerPage: number
   className?: string
 }) {
@@ -105,14 +105,21 @@ function VideoCarousel({ videos, itemsPerPage, className = '' }: {
                         loading="lazy"
                       />
                     </div>
-                    <div
-                      className={`flex shrink-0 items-center justify-start px-4 ${
-                        itemsPerPage === 1 ? 'min-h-[4.5rem] py-4' : 'h-14 py-3'
-                      }`}
-                    >
-                      <h3 className="line-clamp-2 w-full text-left text-sm font-semibold leading-snug text-white sm:text-base">
+                    <div className="flex min-w-0 flex-col gap-2 px-3 py-3 sm:px-4 sm:py-4">
+                      <h3 className="w-full text-left text-sm font-semibold leading-snug text-white sm:text-base">
                         {video.title}
                       </h3>
+                      {video.credit && (
+                        <span
+                          className={`w-fit max-w-full whitespace-nowrap rounded-full border border-yellow-300/30 bg-yellow-300/10 font-medium leading-snug text-yellow-300 ${
+                            itemsPerPage > 1
+                              ? 'px-1.5 py-0.5 text-[9px] sm:px-2 sm:text-[10px]'
+                              : 'px-2.5 py-1 text-[0.65rem] sm:px-3 sm:text-xs'
+                          }`}
+                        >
+                          {video.credit}
+                        </span>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -206,7 +213,7 @@ export default function Portfolio() {
         </div>
 
         <div className="relative">
-          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {projetosComImagens.slice(0, visibleProjectCount).map((project, index) => {
             const coverImage = project.images[0]?.filename ?? 'foto1.jpg'
             const capa = `${project.folder}${coverImage}`
@@ -232,7 +239,7 @@ export default function Portfolio() {
                 </div>
                 <h3 className="text-sm font-semibold text-white sm:text-lg">{project.title}</h3>
                 {project.credit && (
-                  <span className="mt-2 w-fit rounded-full border border-yellow-300/30 bg-yellow-300/10 px-3 py-1 text-xs font-medium text-yellow-300">
+                  <span className="mt-2 block w-fit max-w-full whitespace-nowrap rounded-full border border-yellow-300/30 bg-yellow-300/10 px-2 py-1 text-[0.65rem] font-medium leading-snug text-yellow-300 sm:px-3 sm:text-xs">
                     {project.credit}
                   </span>
                 )}
